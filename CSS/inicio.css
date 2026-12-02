@@ -1,0 +1,532 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #202b38;
+    background: #f5f7fa;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --blue: #123b68;
+    --red: #e5323b;
+    --muted: #657487;
+    --border: #e2e8ef;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+}
+
+a {
+    color: inherit;
+}
+
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    width: min(1200px, calc(100% - 48px));
+    min-height: 84px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+.brand img {
+    display: block;
+    width: 174px;
+    height: auto;
+}
+
+.consumer-choice {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+}
+
+.main-nav a {
+    color: #354354;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.main-nav a:hover,
+.view-all:hover {
+    color: var(--red);
+}
+
+.main-nav .sell-button,
+.search-button {
+    padding: 13px 18px;
+    border-radius: 6px;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+}
+
+.main-nav .sell-button:hover,
+.search-button:hover {
+    background: #c9232d;
+    color: #fff;
+}
+
+.search-section,
+.featured-section,
+.discover-section,
+.popular-section {
+    width: min(1200px, calc(100% - 48px));
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.search-section {
+    padding-top: 40px;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+.category-tab {
+    min-width: 100px;
+    padding: 13px 20px;
+    border-radius: 8px 8px 0 0;
+    background: #e9eef4;
+    color: #526174;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.category-tab.active {
+    background: #fff;
+    color: var(--blue);
+}
+
+.search-panel {
+    min-height: 170px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-radius: 0 10px 10px 10px;
+    background: var(--blue);
+    color: #fff;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #7890aa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.search-panel .eyebrow {
+    color: #c4d6e8;
+}
+
+.search-panel h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.2;
+}
+
+.search-button {
+    flex: 0 0 auto;
+    text-decoration: none;
+}
+
+.featured-section {
+    padding-top: 56px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2,
+.popular-section h2 {
+    margin: 0;
+    color: #202b38;
+    font-size: 28px;
+}
+
+.view-all {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.view-all span {
+    padding-left: 4px;
+}
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.vehicle-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(25 46 68 / 5%);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(25 46 68 / 12%);
+}
+
+.vehicle-card-featured {
+    grid-column: span 2;
+}
+
+.vehicle-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #e9eef4;
+}
+
+.vehicle-info {
+    padding: 14px 15px 16px;
+}
+
+.vehicle-info h3 {
+    overflow: hidden;
+    margin: 0 0 8px;
+    color: #202b38;
+    font-size: 16px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vehicle-info p {
+    overflow: hidden;
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vehicle-info p span {
+    padding: 0 2px;
+    color: #a4afbb;
+}
+
+.vehicle-info strong {
+    color: var(--blue);
+    font-size: 18px;
+}
+
+.discover-section {
+    padding-top: 64px;
+}
+
+.discover-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.discover-card {
+    min-height: 130px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--blue);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.discover-card:hover {
+    border-color: #b7c8da;
+}
+
+.discover-card img {
+    width: 74px;
+    height: 74px;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+.popular-section {
+    padding-top: 68px;
+    padding-bottom: 64px;
+}
+
+.popular-section h2 {
+    margin-bottom: 24px;
+}
+
+.popular-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 32px;
+}
+
+.link-group {
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.link-group h3 {
+    margin: 0 0 12px;
+    color: #354354;
+    font-size: 15px;
+}
+
+.link-group p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 0;
+}
+
+.link-group a {
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.link-group a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+.site-footer {
+    min-height: 74px;
+    padding: 20px max(24px, calc((100% - 1200px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #eaf0f6;
+    color: #526174;
+    font-size: 13px;
+}
+
+.site-footer a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 1050px) {
+    .header-content {
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 16px 0;
+    }
+
+    .main-nav {
+        flex-basis: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 13px;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .header-content,
+    .search-section,
+    .featured-section,
+    .discover-section,
+    .popular-section {
+        width: min(100% - 32px, 540px);
+    }
+
+    .header-content {
+        justify-content: space-between;
+    }
+
+    .brand img {
+        width: 150px;
+    }
+
+    .consumer-choice {
+        width: 40px;
+        height: 40px;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .main-nav a {
+        flex: 0 0 auto;
+    }
+
+    .main-nav .sell-button {
+        padding: 10px 12px;
+    }
+
+    .search-section {
+        padding-top: 24px;
+    }
+
+    .category-tab {
+        min-width: 82px;
+        padding: 11px 14px;
+        font-size: 14px;
+    }
+
+    .search-panel {
+        min-height: 190px;
+        padding: 24px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .featured-section {
+        padding-top: 40px;
+    }
+
+    .section-heading h2,
+    .popular-section h2 {
+        font-size: 24px;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .vehicle-card-featured {
+        grid-column: span 2;
+    }
+
+    .vehicle-info {
+        padding: 11px;
+    }
+
+    .vehicle-info h3 {
+        font-size: 14px;
+    }
+
+    .vehicle-info p {
+        font-size: 11px;
+    }
+
+    .vehicle-info strong {
+        font-size: 16px;
+    }
+
+    .discover-section {
+        padding-top: 44px;
+    }
+
+    .discover-cards,
+    .popular-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .discover-card {
+        min-height: 120px;
+        padding: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .discover-card img {
+        width: 54px;
+        height: 54px;
+    }
+
+    .popular-section {
+        padding-top: 48px;
+        padding-bottom: 44px;
+    }
+
+    .site-footer {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .vehicle-grid,
+    .discover-cards,
+    .popular-links {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-card-featured {
+        grid-column: auto;
+    }
+
+    .discover-card {
+        min-height: 92px;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
